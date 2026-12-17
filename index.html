@@ -1,0 +1,106 @@
+<!-- 2. NAGŁÓWEK (Topbar) -->
+<header class="app-header">
+    <h1>Planer Szkolny</h1>
+    <div class="header-actions">
+        <button id="load-json-btn" class="btn-primary" type="button">Wczytaj JSON</button>
+    </div>
+</header>
+
+<!-- 3. UKŁAD GŁÓWNY (Sidebar + Treść) -->
+<div class="app-layout">
+    
+    <!-- Sidebar / Dolna nawigacja na telefonach -->
+    <nav class="sidebar" aria-label="Nawigacja główna">
+        <button class="sidebar-btn active" type="button" title="Planer">📅</button>
+        <button class="sidebar-btn" type="button" title="Kalkulator ocen">📊</button>
+        <button class="sidebar-btn" type="button" title="Ustawienia">⚙️</button>
+    </nav>
+
+    <!-- Główna treść -->
+    <main class="main-content">
+
+        <!-- 4 & 5. KARTA: PLANER SPRAWDZIANÓW -->
+        <section class="card" id="planner-section">
+            <div class="card-header">
+                <h2 class="card-title">📅 Planer sprawdzianów</h2>
+                <button id="add-exam-btn" class="btn-primary" type="button">+ Dodaj sprawdzian</button>
+            </div>
+
+            <div class="planner-grid">
+                <!-- Lewa kolumna: Kalendarz -->
+                <div class="calendar-wrapper">
+                    <div class="calendar-grid" id="calendar-grid">
+                        <!-- Nagłówki dni tygodnia -->
+                        <div class="calendar-day-name">Pn</div>
+                        <div class="calendar-day-name">Wt</div>
+                        <div class="calendar-day-name">Śr</div>
+                        <div class="calendar-day-name">Cz</div>
+                        <div class="calendar-day-name">Pt</div>
+                        <div class="calendar-day-name">So</div>
+                        <div class="calendar-day-name">Nd</div>
+
+                        <!-- Przykładowe dni (docelowo generowane przez JS) -->
+                        <div class="calendar-day">1</div>
+                        <div class="calendar-day active">2</div>
+                        <div class="calendar-day">3</div>
+                        <!-- ... -->
+                    </div>
+                </div>
+
+                <!-- Prawa kolumna: Lista nadchodzących sprawdzianów -->
+                <div class="exams-list" id="exams-list">
+                    <!-- Przykładowy element listy (docelowo generowany dynamicznie przez JS) -->
+                    <article class="exam-item">
+                        <div class="exam-info">
+                            <h3>Funkcja kwadratowa</h3>
+                            <span class="tag tag-danger">Sprawdzian</span>
+                        </div>
+                        <div class="exam-meta">
+                            <div>Matematyka</div>
+                            <time datetime="2026-12-20">20.12.2026</time>
+                        </div>
+                    </article>
+
+                    <article class="exam-item">
+                        <div class="exam-info">
+                            <h3>Zapytania SQL</h3>
+                            <span class="tag tag-warning">Kartkówka</span>
+                        </div>
+                        <div class="exam-meta">
+                            <div>INF.03</div>
+                            <time datetime="2026-12-22">22.12.2026</time>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4 & 6. KARTA: KALKULATOR OCEN -->
+        <section class="card" id="calculator-section">
+            <div class="card-header">
+                <h2 class="card-title">📊 Kalkulator ocen</h2>
+            </div>
+
+            <div class="grades-layout">
+                <!-- Siatka przedmiotów i ocen -->
+                <div class="grades-grid" id="grades-grid">
+                    <div class="grade-item">
+                        <label for="grade-math">Matematyka</label>
+                        <select id="grade-math">
+                            <option value="">Wybierz ocenę</option>
+                            <option value="6">6</option>
+                            <option value="5">5</option>
+                            <option value="4">4</option>
+                            <option value="3">3</option>
+                            <option value="2">2</option>
+                            <option value="1">1</option>
+                        </select>
+                    </div>
+
+                    <div class="grade-item">
+                        <label for="grade-inf">INF.03</label>
+                        <input type="number" id="grade-inf" min="1" max="6" placeholder="1-6">
+                    </div>
+
+                    <button id="add-subject-btn" class="btn-dashed" type="button">+ Dodaj przedmiot</button>
+                </div>
