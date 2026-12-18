@@ -1,430 +1,400 @@
-/* =========================================
-
-ZMIENNE I RESET (Czytelny wygląd i UX)
-========================================= */
 :root {
---header-bg: linear-gradient(90deg, #162427 0%, #4b231b 50%, #7d2f1f 100%);
---bg-page: #f3f5f8;
---bg-card: #ffffff;
---text-main: #1e293b;
---text-muted: #64748b;
---border-color: #e2e8f0;
+  --header-bg: linear-gradient(90deg, #162427 0%, #4b231b 50%, #7d2f1f 100%);
+  --bg-page: #f3f5f8;
+  --bg-card: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  
+  --primary: #3b5066;
+  --primary-hover: #2c3d4f;
+  --badge-blue-bg: #e0f2fe;
+  --badge-blue-text: #0369a1;
+  --badge-yellow-bg: #fef3c7;
+  --badge-yellow-text: #b45309;
+  --badge-red-bg: #fee2e2;
+  --badge-red-text: #b91c1c;
 
---primary: #3b5066;
---primary-hover: #2c3d4f;
---badge-blue-bg: #e0f2fe;
---badge-blue-text: #0369a1;
---badge-yellow-bg: #fef3c7;
---badge-yellow-text: #b45309;
---badge-red-bg: #fee2e2;
---badge-red-text: #b91c1c;
-
---radius-lg: 14px;
---radius-md: 10px;
---radius-sm: 6px;
---shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
---shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
---transition: 0.2s ease-in-out;
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+  --transition: 0.2s ease-in-out;
 }
 
-*{
-box-sizing: border-box;
-margin: 0;
-padding: 0;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-background-color: var(--bg-page);
-color: var(--text-main);
-line-height: 1.5;
--webkit-font-smoothing: antialiased;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* =========================================
-2. NAGŁÓWEK (Topbar)
-========================================= */
 .app-header {
-background: var(--header-bg);
-color: #ffffff;
-padding: 1rem 1.5rem;
-display: flex;
-justify-content: space-between;
-align-items: center;
-box-shadow: var(--shadow-md);
-position: sticky;
-top: 0;
-z-index: 100;
+  background: var(--header-bg);
+  color: #ffffff;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .app-header h1 {
-font-size: 1.25rem;
-font-weight: 700;
-letter-spacing: -0.01em;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .header-actions {
-display: flex;
-align-items: center;
-gap: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
-/* =========================================
-3. UKŁAD GŁÓWNY (Sidebar + Treść)
-========================================= */
 .app-layout {
-display: grid;
-grid-template-columns: 64px 1fr;
-min-height: calc(100vh - 60px);
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  min-height: calc(100vh - 60px);
 }
 
 .sidebar {
-background-color: var(--bg-card);
-border-right: 1px solid var(--border-color);
-display: flex;
-flex-direction: column;
-align-items: center;
-padding: 1.25rem 0;
-gap: 1.25rem;
+  background-color: var(--bg-card);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem 0;
+  gap: 1.25rem;
 }
 
 .sidebar-btn {
-background: transparent;
-border: none;
-color: var(--text-muted);
-cursor: pointer;
-padding: 0.6rem;
-border-radius: var(--radius-sm);
-transition: background var(--transition), color var(--transition);
-font-size: 1.2rem;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.6rem;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition), color var(--transition);
+  font-size: 1.2rem;
 }
 
 .sidebar-btn:hover,
 .sidebar-btn.active {
-background-color: var(--bg-page);
-color: var(--primary);
+  background-color: var(--bg-page);
+  color: var(--primary);
 }
 
 .main-content {
-padding: 1.5rem;
-max-width: 1200px;
-width: 100%;
-margin: 0 auto;
-display: flex;
-flex-direction: column;
-gap: 1.5rem;
+  padding: 1.5rem;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
-/* =========================================
-4. KARTY SEKCJI (Planer i Kalkulator)
-========================================= */
 .card {
-background-color: var(--bg-card);
-border-radius: var(--radius-lg);
-padding: 1.5rem;
-box-shadow: var(--shadow-sm);
-border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
 }
 
 .card-header {
-display: flex;
-justify-content: space-between;
-align-items: center;
-margin-bottom: 1.25rem;
-flex-wrap: wrap;
-gap: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 .card-title {
-font-size: 1.05rem;
-font-weight: 700;
-text-transform: uppercase;
-letter-spacing: 0.03em;
-display: flex;
-align-items: center;
-gap: 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-/* Przyciski */
 .btn-primary {
-background-color: var(--primary);
-color: #ffffff;
-border: none;
-padding: 0.55rem 1rem;
-border-radius: var(--radius-sm);
-font-size: 0.875rem;
-font-weight: 600;
-cursor: pointer;
-transition: background var(--transition), transform 0.1s;
+  background-color: var(--primary);
+  color: #ffffff;
+  border: none;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), transform 0.1s;
 }
 
 .btn-primary:hover {
-background-color: var(--primary-hover);
+  background-color: var(--primary-hover);
 }
 
 .btn-primary:active {
-transform: scale(0.98);
+  transform: scale(0.98);
 }
 
 .btn-dashed {
-background: transparent;
-border: 1.5px dashed var(--border-color);
-color: var(--text-muted);
-border-radius: var(--radius-md);
-padding: 0.85rem;
-font-weight: 600;
-cursor: pointer;
-transition: border-color var(--transition), color var(--transition);
+  background: transparent;
+  border: 1.5px dashed var(--border-color);
+  color: var(--text-muted);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition);
 }
 
 .btn-dashed:hover {
-border-color: var(--primary);
-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
-/* =========================================
-5. PLANER SPRAWDZIANÓW (Kalendarz + Lista)
-========================================= */
 .planner-grid {
-display: grid;
-grid-template-columns: 320px 1fr;
-gap: 1.5rem;
-align-items: start;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1.5rem;
+  align-items: start;
 }
 
-/* Kalendarz */
 .calendar-grid {
-display: grid;
-grid-template-columns: repeat(7, 1fr);
-gap: 0.35rem;
-text-align: center;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.35rem;
+  text-align: center;
 }
 
 .calendar-day-name {
-font-size: 0.75rem;
-font-weight: 700;
-color: var(--text-muted);
-padding-bottom: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding-bottom: 0.4rem;
 }
 
 .calendar-day {
-padding: 0.45rem 0;
-font-size: 0.875rem;
-border-radius: var(--radius-sm);
-cursor: pointer;
-transition: background var(--transition);
+  padding: 0.45rem 0;
+  font-size: 0.875rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition);
 }
 
 .calendar-day:hover {
-background-color: var(--bg-page);
+  background-color: var(--bg-page);
 }
 
 .calendar-day.active {
-background-color: var(--primary);
-color: #ffffff;
-font-weight: 700;
+  background-color: var(--primary);
+  color: #ffffff;
+  font-weight: 700;
 }
 
-/* Lista nadchodzących sprawdzianów */
 .exams-list {
-display: flex;
-flex-direction: column;
-gap: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
 .exam-item {
-display: flex;
-justify-content: space-between;
-align-items: center;
-padding: 0.9rem 1rem;
-border: 1px solid var(--border-color);
-border-radius: var(--radius-md);
-border-left: 4px solid var(--primary);
-background-color: #fafbfc;
-gap: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--primary);
+  background-color: #fafbfc;
+  gap: 1rem;
 }
 
 .exam-info h3 {
-font-size: 0.95rem;
-font-weight: 600;
-margin-bottom: 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
 }
 
 .tag {
-display: inline-block;
-font-size: 0.75rem;
-font-weight: 600;
-padding: 0.2rem 0.55rem;
-border-radius: 999px;
-background-color: var(--badge-blue-bg);
-color: var(--badge-blue-text);
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background-color: var(--badge-blue-bg);
+  color: var(--badge-blue-text);
 }
 
 .tag-warning {
-background-color: var(--badge-yellow-bg);
-color: var(--badge-yellow-text);
+  background-color: var(--badge-yellow-bg);
+  color: var(--badge-yellow-text);
 }
 
 .tag-danger {
-background-color: var(--badge-red-bg);
-color: var(--badge-red-text);
+  background-color: var(--badge-red-bg);
+  color: var(--badge-red-text);
 }
 
 .exam-meta {
-text-align: right;
-font-size: 0.8rem;
-color: var(--text-muted);
-white-space: nowrap;
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  white-space: nowrap;
 }
 
-/* =========================================
-6. KALKULATOR OCEN
-========================================= */
 .grades-layout {
-display: grid;
-grid-template-columns: 1fr 220px;
-gap: 1.5rem;
-align-items: stretch;
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 1.5rem;
+  align-items: stretch;
 }
 
 .grades-grid {
-display: grid;
-grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-gap: 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.9rem;
 }
 
 .grade-item {
-display: flex;
-flex-direction: column;
-gap: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 .grade-item label {
-font-size: 0.85rem;
-font-weight: 600;
-color: var(--text-main);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
 }
 
 .grade-item select,
 .grade-item input {
-padding: 0.6rem 0.75rem;
-border: 1px solid var(--border-color);
-border-radius: var(--radius-sm);
-font-size: 0.9rem;
-color: var(--text-main);
-background-color: #ffffff;
-outline: none;
-transition: border-color var(--transition);
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  color: var(--text-main);
+  background-color: #ffffff;
+  outline: none;
+  transition: border-color var(--transition);
 }
 
 .grade-item select:focus,
 .grade-item input:focus {
-border-color: var(--primary);
+  border-color: var(--primary);
 }
 
-/* Kafelek ze średnią */
 .average-box {
-background-color: #f8fafc;
-border: 1px solid var(--border-color);
-border-radius: var(--radius-md);
-display: flex;
-flex-direction: column;
-justify-content: center;
-align-items: center;
-padding: 1.25rem;
-text-align: center;
+  background-color: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1.25rem;
+  text-align: center;
 }
 
 .average-label {
-font-size: 0.95rem;
-font-weight: 600;
-color: var(--text-muted);
-margin-bottom: 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
 }
 
 .average-value {
-font-size: 2.5rem;
-font-weight: 800;
-color: var(--text-main);
-line-height: 1.1;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.1;
 }
 
-/* =========================================
-7. RESPONSYWNOŚĆ (RWD - tablet i telefon)
-========================================= */
+@media (max-width: 992px) {
+  .planner-grid {
+    grid-template-columns: 1fr;
+  }
 
-/* Tablety (do 992px) */
-@‌media (max-width: 992px) {
-.planner-grid {
-grid-template-columns: 1fr;
-}
+  .grades-layout {
+    grid-template-columns: 1fr;
+  }
 
-.grades-layout {
-grid-template-columns: 1fr;
-}
+  .average-box {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+  }
 
-.average-box {
-flex-direction: row;
-justify-content: space-between;
-padding: 1rem 1.5rem;
-}
-
-.average-value {
-font-size: 1.85rem;
-}
+  .average-value {
+    font-size: 1.85rem;
+  }
 }
 
-/* Telefony (do 640px) */
-@‌media (max-width: 640px) {
-.app-layout {
-grid-template-columns: 1fr;
-}
+@media (max-width: 640px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
 
-/* Sidebar zmienia się w dolny pasek nawigacji lub znika pod hamburger */
-.sidebar {
-flex-direction: row;
-justify-content: space-around;
-padding: 0.5rem;
-border-right: none;
-border-top: 1px solid var(--border-color);
-position: fixed;
-bottom: 0;
-left: 0;
-right: 0;
-z-index: 100;
-}
+  .sidebar {
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 0.5rem;
+    border-right: none;
+    border-top: 1px solid var(--border-color);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+  }
 
-.main-content {
-padding: 1rem;
-padding-bottom: 5rem; /* miejsce na dolną nawigację */
-}
+  .main-content {
+    padding: 1rem;
+    padding-bottom: 5rem;
+  }
 
-.app-header {
-padding: 0.85rem 1rem;
-}
+  .app-header {
+    padding: 0.85rem 1rem;
+  }
 
-.app-header h1 {
-font-size: 1rem;
-white-space: nowrap;
-overflow: hidden;
-text-overflow: ellipsis;
-}
+  .app-header h1 {
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 
-.card {
-padding: 1rem;
-}
+  .card {
+    padding: 1rem;
+  }
 
-.exam-item {
-flex-direction: column;
-align-items: flex-start;
-gap: 0.5rem;
-}
+  .exam-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
 
-.exam-meta {
-text-align: left;
-}
+  .exam-meta {
+    text-align: left;
+  }
 
-.grades-grid {
-grid-template-columns: 1fr;
-}
+  .grades-grid {
+    grid-template-columns: 1fr;
+  }
 }
